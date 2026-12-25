@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="c64">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ezra's Linux Museum</title>
+<meta name="description" content="Explore the history of Linux and its operating systems.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logos/tux.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="boot" role="dialog" aria-label="Starting up"><pre id="boot-text"></pre><button id="boot-skip" type="button">Press any key or tap to start</button></div>
+
+<header>
+  <div class="title">
+    <button id="tux" type="button" aria-label="Tux the penguin"></button>
+    <div>
+      <h1>Ezra's Linux Museum</h1>
+      <p>Every box is an operating system. Open one and type in its terminal!</p>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="themes" role="group" aria-label="Screen colours">
+      <button type="button" data-set="c64">Blue</button>
+      <button type="button" data-set="green">Green</button>
+      <button type="button" data-set="amber">Amber</button>
+    </div>
+    <button type="button" id="scan" aria-pressed="true">Scan lines</button>
+    <button type="button" id="sound" aria-pressed="true">Sound</button>
+    <button type="button" id="reboot">Reboot</button>
+    <a class="link" href="../" style="color:inherit">Back to space</a>
+  </div>
+</header>
+
+<main>
+  <section class="score" aria-label="Ezra's score">
+    <div class="score-line"><strong id="rank"></strong><span id="score" aria-live="polite"></span></div>
+    <div id="meter" aria-hidden="true"></div>
+    <p id="next"></p>
+    <button type="button" id="backup">Move my check marks to another computer</button>
+  </section>
+
+  <nav aria-label="Views">
+    <button type="button" data-view="museum">Museum</button>
+    <button type="button" data-view="tree">Family tree</button>
+    <button type="button" data-view="quiz">Which Linux are you?</button>
+  </nav>
+
+  <section id="museum">
+    <div class="machine">
+      <div class="year"><output id="year" for="slider">2026</output><button type="button" id="play">Play</button></div>
+      <div class="machine-main">
+        <label for="slider">Time machine: drag to travel through the history of Linux</label>
+        <input id="slider" type="range" min="1991" max="2026" value="2026">
+        <p id="event" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="filters">
+      <label class="search">Search <input id="search" type="search" placeholder="Try: penguin, Spain, gaming" autocomplete="off"></label>
+      <div id="chips" role="group" aria-label="Filters"></div>
+    </div>
+    <p id="count" aria-live="polite"></p>
+    <div id="grid"></div>
+  </section>
+
+  <section id="tree" hidden>
+    <h2>The Linux family tree</h2>
+    <p>Each distro sits under the one it grew from. Click a name to open it. Ones you've used have a check mark.</p>
+    <div id="tree-body"></div>
+  </section>
+
+  <section id="quiz" hidden><h2>Which Linux are you?</h2><div id="quiz-body"></div></section>
+</main>
+
+<footer><p>Logos belong to their projects. Text-art logos come from fastfetch. There is a secret code hidden in this museum. Old video game players might know it&hellip;</p></footer>
+
+<dialog id="dlg"><form method="dialog">
+  <h2>Move your check marks</h2>
+  <p>Copy this code and keep it safe. On the other computer, open this box, paste the code in and press Load.</p>
+  <label for="code">Your code</label>
+  <textarea id="code" rows="4" spellcheck="false"></textarea>
+  <p id="dlg-msg" aria-live="polite"></p>
+  <div class="row"><button type="button" id="copy">Copy</button><button type="button" id="load">Load</button><button>Close</button></div>
+</form></dialog>
+<div id="runner" aria-hidden="true"></div>
+
+<script src="js/distros.js"></script>
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

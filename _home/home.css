@@ -1,0 +1,30 @@
+@font-face{font-family:VT323;src:url(fonts/vt323.woff2) format("woff2")}
+@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p.woff2) format("woff2")}
+:root{color-scheme:dark;--sky:#1d1552;--ink:#d6d0ff;--hot:#ff8a5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(#1d1552,#4a2f8f);color:var(--ink);font:24px/1.25 VT323,monospace;overflow-x:hidden}
+canvas{image-rendering:pixelated;display:block}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+header{padding:clamp(24px,5vw,56px) max(5vw,16px) 0}
+h1,h2{font-family:"Press Start 2P",monospace;font-weight:400;color:#fff;margin:0;line-height:1.4}
+h1{font-size:clamp(26px,6vw,60px);text-shadow:.1em .1em 0 #e8542f}
+header p{font-size:clamp(24px,3vw,30px);margin:14px 0 0;max-width:34em}
+main{flex:1;display:grid;align-items:center;padding:24px max(4vw,16px)}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:28px clamp(24px,6vw,90px)}
+li{width:min(300px,100%);text-align:center}
+@media(min-width:760px){li:nth-child(even){margin-top:56px}}
+li a,li div{display:block;color:inherit;text-decoration:none;padding:8px}
+li canvas{width:min(var(--size),70vw);height:auto;aspect-ratio:1;margin:0 auto 10px;transition:transform .2s steps(4)}
+a:hover canvas,a:focus-visible canvas{transform:scale(1.08)}
+a:hover h2,a:focus-visible h2{color:var(--hot)}
+a:focus-visible{outline:4px solid var(--hot)}
+h2{font-size:17px;overflow-wrap:anywhere}
+li p{margin:8px 0 0}
+.unknown h2{color:var(--ink)}
+footer{position:relative;height:170px;overflow:visible}
+#ground{position:absolute;inset:auto 0 0;width:100%;height:150px}
+#naut{position:absolute;left:max(5vw,16px);bottom:78px;width:96px;z-index:5;animation:bob 1.6s steps(3) infinite alternate}
+#naut.fly{animation:none;transition:transform .8s cubic-bezier(.4,0,.7,1)}
+#count{position:absolute;right:max(5vw,16px);bottom:18px;margin:0;color:#241a4d}
+@keyframes bob{to{transform:translateY(-9px)}}
+@media(prefers-reduced-motion:reduce){#naut{animation:none}li canvas{transition:none}}
